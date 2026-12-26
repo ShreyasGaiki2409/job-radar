@@ -1,0 +1,13 @@
+{
+  "skills": ["c", "c++", "python", "embedded", "firmware", "microcontroller", "can", "linux", "matlab", "simulink"],
+  "points_per_skill": 12,
+  "max_skill_points": 60,
+  "role_terms": ["werkstudent", "working student", "hilfskraft", "praktik", "internship"],
+  "role_points": 40,
+  "blocked_title_terms": ["senior", "lead", "principal", "head of"],
+  "penalties": {"german_required": 40, "degree_required": 30, "full_time_only": 30},
+  "searches": [
+    {"query": "Werkstudent", "city": "Berlin", "radius_km": 30, "max_age_days": 14}
+  ],
+  "feeds": []
+}

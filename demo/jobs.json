@@ -1,0 +1,9 @@
+[
+  {"source": "Demo", "company": "Example Motors GmbH", "title": "Werkstudent Embedded Software (m/w/d)", "url": "https://jobs.example.com/1?utm_source=a", "location": "Berlin", "description": "You write C and C++ firmware and test it over CAN. Python is a plus."},
+  {"source": "Demo", "company": "Example Motors GmbH", "title": "Werkstudent Embedded Software (m/w/d)", "url": "https://jobs.example.com/1?utm_source=b", "location": "Berlin", "description": "Same page, different tracking link."},
+  {"source": "Demo", "company": "Example Motors", "title": "Working Student Embedded Software (m/f/d)", "url": "https://board.example.org/778", "location": "Berlin", "description": "Same job on another board."},
+  {"source": "Demo", "company": "Sample Sensors AG", "title": "Working Student Test Automation", "url": "https://sample.example/2", "location": "Leipzig", "description": "Automate tests in Python on Linux. German is a plus, not required."},
+  {"source": "Demo", "company": "Demo Robotics", "title": "Werkstudent Firmware", "url": "https://demo.example/3", "location": "Hamburg", "description": "C on a microcontroller. Sehr gute Deutschkenntnisse sind Voraussetzung."},
+  {"source": "Demo", "company": "Placeholder Systems", "title": "Senior Firmware Engineer", "url": "https://placeholder.example/4", "location": "Munich", "description": "Lead our C++ team."},
+  {"source": "Demo", "company": "Placeholder Systems", "title": "Firmware Engineer", "url": "https://placeholder.example/5", "location": "Munich", "description": "Full-time role. Completed master's degree needed. C++, embedded Linux."}
+]
