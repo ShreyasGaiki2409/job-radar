@@ -1,4 +1,4 @@
-"""Collect job postings, remove duplicates and write a ranked Excel list."""
+"""Collect job postings, remove duplicates and write a ranked Excel or CSV list."""
 import argparse
 import json
 import sys
@@ -26,7 +26,7 @@ def main(argv=None):
     parser.add_argument("--profile", type=Path, default=ROOT / "config" / "profile.example.json",
                         help="JSON file with your skills, cities and feeds (default: the example profile)")
     parser.add_argument("--out", type=Path, default=Path("jobs.xlsx"),
-                        help="Excel file to write (default: jobs.xlsx)")
+                        help="Excel or CSV file to write (default: jobs.xlsx)")
     args = parser.parse_args(argv)
 
     if not args.profile.is_file():
@@ -42,6 +42,9 @@ def main(argv=None):
     print(f"{len(jobs)} postings, {dropped} duplicates removed, {len(ranked)} ranked\n")
     for job in ranked[:15]:
         print(f"{job.score:>3}  {job.company[:22]:<22}  {job.title[:46]:<46}  {', '.join(job.flags)}")
-    export.write_xlsx(ranked, args.out)
+    if args.out.suffix.lower() == ".csv":
+        export.write_csv(ranked, args.out)
+    else:
+        export.write_xlsx(ranked, args.out)
     print(f"\nSaved {args.out}")
     return 0

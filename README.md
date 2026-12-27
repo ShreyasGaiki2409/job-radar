@@ -2,7 +2,9 @@
 
 [![tests](https://github.com/ShreyasGaiki2409/job-radar/actions/workflows/tests.yml/badge.svg)](https://github.com/ShreyasGaiki2409/job-radar/actions/workflows/tests.yml)
 
-Collects job postings, removes duplicates, checks them against my requirements and writes a ranked Excel list.
+Collects job postings, removes duplicates, checks them against my requirements and writes a ranked Excel or CSV list.
+
+Use `python -m job_radar --demo --out jobs.csv` for UTF-8 CSV output. The default is `jobs.xlsx`.
 
 I built it for my own search for a working-student job in Germany. The same job often appears on several boards, and the deal-breaker (fluent German, a finished degree, full-time only) is usually buried in the text.
 
@@ -13,7 +15,7 @@ flowchart LR
     C --> D[Remove duplicates]
     D --> E[Check requirements]
     E --> F[Score 0-100]
-    F --> G[Excel list]
+    F --> G[Excel or CSV list]
 ```
 
 ## Try it

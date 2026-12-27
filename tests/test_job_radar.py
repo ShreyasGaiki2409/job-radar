@@ -1,5 +1,6 @@
 """Offline tests. Run: python -m unittest"""
 import contextlib
+import csv
 import io
 import json
 import tempfile
@@ -120,6 +121,26 @@ class Sources(unittest.TestCase):
 
 
 class EndToEnd(unittest.TestCase):
+    def test_demo_csv(self):
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+            out = Path(folder) / "jobs.csv"
+            self.assertEqual(cli.main(["--demo", "--out", str(out)]), 0)
+            with out.open(encoding="utf-8", newline="") as stream:
+                rows = list(csv.reader(stream))
+        self.assertEqual(rows[0], export.COLUMNS)
+        self.assertEqual(len(rows), 6)
+        self.assertEqual(rows[1][1], "Example Motors GmbH")
+        self.assertEqual(rows[-1][0], "0")
+
+    def test_csv_quotes_and_neutralises_postings(self):
+        job = Job("demo", "=1+1", 'Engineer, "QA"\nRemote', "url", flags=["A", "B"])
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "jobs.csv"
+            export.write_csv([job], out)
+            with out.open(encoding="utf-8", newline="") as stream:
+                rows = list(csv.reader(stream))
+        self.assertEqual(rows[1], ["0", "'=1+1", job.title, "", "demo", "A, B", "url"])
+
     def test_demo(self):
         with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()) as printed:
             out = Path(folder) / "jobs.xlsx"
