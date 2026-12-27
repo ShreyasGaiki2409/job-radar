@@ -8,7 +8,7 @@ import re
 GERMAN_REQUIRED = [
     r"verhandlungssichere?[ns]?\s+deutsch",
     r"flie(ß|ss)ende?[ns]?\s+deutsch",
-    r"sehr\s+gute[nr]?\s+deutschkenntnisse",
+    r"sehr\s+gute[nr]?\s+deutsch(?:-\s+und\s+englisch)?kenntnisse",
     r"deutsch\s+als\s+muttersprache",
     r"deutschkenntnisse\s+(mindestens\s+)?(auf\s+)?(niveau\s+)?c[12]\b",
     r"native\s+german\s+speaker",
