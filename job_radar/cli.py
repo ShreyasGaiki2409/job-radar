@@ -1,3 +1,4 @@
+"""Collect job postings, remove duplicates and write a ranked Excel list."""
 import argparse
 import json
 import sys
@@ -22,10 +23,14 @@ def main(argv=None):
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(prog="job_radar", description=__doc__)
     parser.add_argument("--demo", action="store_true", help="use fictional postings, no network")
-    parser.add_argument("--profile", type=Path, default=ROOT / "config" / "profile.example.json")
-    parser.add_argument("--out", type=Path, default=Path("jobs.xlsx"))
+    parser.add_argument("--profile", type=Path, default=ROOT / "config" / "profile.example.json",
+                        help="JSON file with your skills, cities and feeds (default: the example profile)")
+    parser.add_argument("--out", type=Path, default=Path("jobs.xlsx"),
+                        help="Excel file to write (default: jobs.xlsx)")
     args = parser.parse_args(argv)
 
+    if not args.profile.is_file():
+        parser.error(f"profile not found: {args.profile} (copy config/profile.example.json to start)")
     profile = json.loads(args.profile.read_text(encoding="utf-8"))
     if args.demo:
         raw = json.loads((ROOT / "demo" / "jobs.json").read_text(encoding="utf-8"))

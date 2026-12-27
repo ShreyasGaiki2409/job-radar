@@ -98,11 +98,20 @@ def parse_recruitee(data, feed):
     ]
 
 
+def parse_ashby(data, feed):
+    return [
+        Job("Ashby", feed["company"], j.get("title", ""), j.get("jobUrl", ""),
+            j.get("location") or "", j.get("descriptionPlain") or "")
+        for j in data.get("jobs", []) if j.get("isListed", True)
+    ]
+
+
 FEEDS = {  # type: (URL template, parser, reads JSON?)
     "personio": ("https://{slug}.jobs.personio.de/xml?language=en", parse_personio, False),
     "greenhouse": ("https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true", parse_greenhouse, True),
     "lever": ("https://api.lever.co/v0/postings/{slug}?mode=json", parse_lever, True),
     "recruitee": ("https://{slug}.recruitee.com/api/offers/", parse_recruitee, True),
+    "ashby": ("https://api.ashbyhq.com/posting-api/job-board/{slug}", parse_ashby, True),
 }
 
 

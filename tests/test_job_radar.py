@@ -107,6 +107,11 @@ class Sources(unittest.TestCase):
         self.assertEqual(sources.parse_lever([{"text": "T", "categories": {"location": "Bonn"}}], FEED)[0].location, "Bonn")
         self.assertEqual(sources.parse_recruitee({"offers": [{"title": "T", "city": "Bonn"}]}, FEED)[0].location, "Bonn")
 
+    def test_ashby_skips_unlisted_jobs(self):
+        shown = {"title": "T", "location": "Bonn", "jobUrl": "https://jobs.example.com/1", "isListed": True}
+        jobs = sources.parse_ashby({"jobs": [shown, {"title": "Hidden", "isListed": False}]}, FEED)
+        self.assertEqual([(j.title, j.location, j.url) for j in jobs], [("T", "Bonn", shown["jobUrl"])])
+
     def test_one_broken_source_does_not_stop_the_run(self):
         logs = []
         profile = {"searches": [], "feeds": [{"company": "Bad", "type": "nonsense", "slug": "x"}]}
@@ -125,6 +130,11 @@ class EndToEnd(unittest.TestCase):
         self.assertIn("7 postings, 2 duplicates removed, 5 ranked", printed.getvalue())
         self.assertEqual(rows[1][1], "Example Motors GmbH")
         self.assertEqual(rows[-1][0], 0)
+
+    def test_missing_profile_is_explained(self):
+        with contextlib.redirect_stderr(io.StringIO()) as printed, self.assertRaises(SystemExit):
+            cli.main(["--profile", "no-such-file.json"])
+        self.assertIn("profile not found", printed.getvalue())
 
     def test_formula_text_is_neutralised(self):
         with tempfile.TemporaryDirectory() as folder:

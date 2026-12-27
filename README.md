@@ -41,7 +41,7 @@ For a real search, copy `config/profile.example.json` to `config/profile.json` (
 python -m job_radar --profile config/profile.json
 ```
 
-A company feed looks like `{"company": "Name", "type": "personio", "slug": "name"}`. Supported types: `personio`, `greenhouse`, `lever`, `recruitee`.
+A company feed looks like `{"company": "Name", "type": "personio", "slug": "name"}`. Supported types: `personio`, `greenhouse`, `lever`, `recruitee`, `ashby`.
 
 ## How it works
 
@@ -66,6 +66,10 @@ python -m unittest
 ```
 
 They run offline, here and on every push.
+
+## Contributing
+
+Help is welcome, also as a first contribution. A new job board is usually one small parser and one test. [CONTRIBUTING.md](CONTRIBUTING.md) shows the steps, and the [open issues](https://github.com/ShreyasGaiki2409/job-radar/issues) are a good place to start.
 
 ## About this code
 
