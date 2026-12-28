@@ -52,6 +52,14 @@ class Gates(unittest.TestCase):
         self.assertFalse(gates.german_required("Sehr gute Deutschkenntnisse von Vorteil"))
         self.assertFalse(gates.german_required("German is not required"))
 
+    def test_german_compound_language_requirement(self):
+        self.assertTrue(gates.german_required("Sehr gute Deutsch- und Englischkenntnisse."))
+        self.assertTrue(gates.german_required("Python von Vorteil. Sehr gute Deutsch- und Englischkenntnisse."))
+        self.assertFalse(gates.german_required("Sehr gute Englischkenntnisse."))
+
+    def test_german_compound_language_as_a_plus_is_fine(self):
+        self.assertFalse(gates.german_required("Sehr gute Deutsch- und Englischkenntnisse sind von Vorteil."))
+
     def test_a_plus_elsewhere_does_not_cancel_a_demand(self):
         self.assertTrue(gates.german_required("Python von Vorteil. Verhandlungssicheres Deutsch."))
 
