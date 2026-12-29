@@ -48,6 +48,12 @@ class Gates(unittest.TestCase):
                      "Deutschkenntnisse auf Niveau C1"):
             self.assertTrue(gates.german_required(text), text)
 
+    def test_english_german_fluency_and_level(self):
+        self.assertTrue(gates.german_required("You speak German fluently."))
+        self.assertTrue(gates.german_required("German language skills at C1 level."))
+        self.assertFalse(gates.german_required("German language skills at C1 level are a plus."))
+        self.assertFalse(gates.german_required("German language skills at B1 level."))
+
     def test_german_as_a_plus_is_fine(self):
         self.assertFalse(gates.german_required("Sehr gute Deutschkenntnisse von Vorteil"))
         self.assertFalse(gates.german_required("German is not required"))
