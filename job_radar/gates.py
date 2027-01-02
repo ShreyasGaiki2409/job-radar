@@ -6,6 +6,8 @@ human than to hide a good one, so gates lower the score instead of deleting.
 import re
 
 GERMAN_REQUIRED = [
+    r"\bspeak\s+german\s+fluently\b",
+    r"\bgerman\s+language\s+skills\s+at\s+c[12]\s+level\b",
     r"verhandlungssichere?[ns]?\s+deutsch",
     r"flie(ß|ss)ende?[ns]?\s+deutsch",
     r"sehr\s+gute[nr]?\s+deutsch(?:-\s+und\s+englisch)?kenntnisse",
